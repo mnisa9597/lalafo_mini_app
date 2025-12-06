@@ -1,0 +1,118 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Создать продукт</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+
+    <style>
+        body {
+            background: #141414; /* тот же фон, что и на главной */
+            font-family: "Segoe UI", sans-serif;
+            color: #e5e5e5;
+        }
+
+        .form-card {
+            max-width: 650px;
+            margin: 50px auto;
+            padding: 35px;
+            background: #1f1f1f; /* карточка как на product_detail */
+            border-radius: 14px;
+            border: 1px solid rgba(185, 131, 255, 0.2);
+        }
+
+        .form-title {
+            font-weight: 600;
+            font-size: 26px;
+            margin-bottom: 25px;
+            text-align: center;
+            color: #b983ff; /* BTS purple */
+        }
+
+        label {
+            color: #b983ff;
+            font-weight: 500;
+        }
+
+        input, select, textarea {
+            background: #2a2a2a !important;
+            color: #e5e5e5 !important;
+            border: 1px solid #b983ff !important;
+            border-radius: 8px !important;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #a56cff !important; /* фиолетовый акцент */
+            box-shadow: none !important;
+        }
+
+        .btn-purple {
+            width: 100%;
+            padding: 10px;
+            font-size: 18px;
+            color: #fff;
+            background: #b983ff;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: 0.2s ease;
+        }
+
+        .btn-purple:hover {
+            background: #a56cff;
+        }
+
+        .btn-cancel {
+            width: 100%;
+            margin-top: 12px;
+            padding: 10px;
+            font-size: 18px;
+            color: #b983ff;
+            background: transparent;
+            border: 1px solid #b983ff;
+            border-radius: 10px;
+            text-align: center;
+            display: block;
+            transition: 0.2s ease;
+        }
+
+        .btn-cancel:hover {
+            background: rgba(185, 131, 255, 0.15);
+        }
+
+        a {
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="form-card">
+    <h2 class="form-title">Создание продукта</h2>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit" class="btn-purple">
+            💾 Сохранить
+        </button>
+
+        <a href="{% url 'product_list' %}" class="btn-cancel">
+            Отмена
+        </a>
+    </form>
+</div>
+
+</body>
+</html>
+
+
+
+
+

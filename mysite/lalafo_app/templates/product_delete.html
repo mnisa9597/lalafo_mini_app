@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Удаление объявления</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #141414;
+            color: #e5e5e5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .box {
+            background: #1f1f1f;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            width: 400px;
+        }
+
+        h1 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #f3d9ff;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 10px;
+        }
+
+        .btn-delete {
+            background: #ff4f4f;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background: #e04242;
+        }
+
+        .btn-cancel {
+            background: #b983ff;
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-cancel:hover {
+            background: #a56cff;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h1>Вы уверены, что хотите удалить объявление?</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-delete">Удалить</button>
+    </form>
+
+    <a href="{% url 'product_list' %}" class="btn btn-cancel">Отмена</a>
+</div>
+
+</body>
+</html>

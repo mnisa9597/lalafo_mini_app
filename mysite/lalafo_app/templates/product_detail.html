@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ products.product_name }}</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #141414;
+            color: #e5e5e5;
+            font-family: "Poppins", sans-serif;
+        }
+
+        .main-wrap {
+            max-width: 1200px;
+        }
+
+        .photo-box {
+            background: #1f1f1f;
+            padding: 15px;
+            border-radius: 14px;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .info-box {
+            background: #1f1f1f;
+            padding: 25px;
+            border-radius: 16px;
+            position: relative;
+        }
+
+        .price {
+            font-size: 32px;
+            font-weight: bold;
+            color: #b983ff;
+        }
+
+        .badge-new {
+            background: #b983ff;
+            color: #fff;
+        }
+
+        .badge-used {
+            background: #4c4c4c;
+            color: #dcdcdc;
+        }
+
+        .description-box {
+            background: #1f1f1f;
+            padding: 25px;
+            border-radius: 16px;
+            margin-top: 25px;
+        }
+
+        .btn-purple {
+            background: #b983ff;
+            border: none;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+
+        .btn-purple:hover {
+            background: #a56cff;
+        }
+
+
+        /* --- Кнопки управления справа сверху --- */
+        .action-buttons {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .manage-btn {
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: 500;
+            text-align: center;
+            transition: 0.2s;
+            display: inline-block;
+        }
+
+        .edit-btn {
+            background: #b983ff;
+        }
+        .edit-btn:hover {
+            background: #a56cff;
+        }
+
+        .delete-btn {
+            background: #ff4f4f;
+        }
+        .delete-btn:hover {
+            background: #e04242;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container main-wrap mt-5">
+
+    <div class="row g-4">
+
+        <!-- Фото -->
+        <div class="col-md-7">
+            <div class="photo-box">
+                {% if products.product_image %}
+                    <img src="{{ products.product_image.url }}" class="product-img">
+                {% else %}
+                    <div class="text-center text-muted p-5">Нет изображения</div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Информация -->
+        <div class="col-md-5">
+            <div class="info-box">
+
+                <!-- Кнопки управления -->
+                <div class="action-buttons">
+                    <a href="{% url 'product_update' products.id %}" class="manage-btn edit-btn">
+                        Редактировать
+                    </a>
+
+                    <a href="{% url 'product_delete' products.id %}" class="manage-btn delete-btn">
+                        Удалить
+                    </a>
+                </div>
+
+                <h2 class="fw-bold mb-3" style="color:#d8c8ff;">
+                    {{ products.product_name }}
+                </h2>
+
+                <div class="price mb-3">
+                    {{ products.price }} ₽
+                </div>
+
+                <p><strong>Телефон:</strong><br>{{ products.phone }}</p>
+
+                <p><strong>Состояние:</strong><br>
+                    {% if products.product_type %}
+                        <span class="badge badge-new">Новый</span>
+                    {% else %}
+                        <span class="badge badge-used">Б/У</span>
+                    {% endif %}
+                </p>
+
+                <p><strong>Категория:</strong> {{ products.category }}</p>
+
+                <p class="text-muted">Дата публикации: {{ products.created_date }}</p>
+
+                <a href="/" class="btn-purple mt-2">← Вернуться назад</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Описание -->
+    <div class="description-box">
+        <h4 class="mb-3" style="color:#cdb2ff;">Описание</h4>
+        <p>{{ products.discription }}</p>
+    </div>
+
+</div>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
